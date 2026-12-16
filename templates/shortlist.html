@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>岗位清单</title>
+<style>
+:root{--cream:#FFFFFF;--navy:#0D2145;--blue:#9E2B32;--gold:#F6DADC;--red:#9E2B32;--ink:#1c2033;--mute:#6b7085;--line:#E3E6EC;--ok:#1f8a4c;--warn:#a86a12;--no:#c53030}
+*{box-sizing:border-box}
+body{margin:0;background:#FAFBFC;color:var(--ink);font:15px/1.6 -apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:36px 24px 72px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--blue);font-weight:700;text-transform:uppercase}
+h1{font-size:32px;line-height:1.25;margin:6px 0 6px;color:var(--navy)}
+h2{font-size:18px;margin:36px 0 12px;color:var(--navy)}
+h3{font-size:16px;margin:0 0 4px;color:var(--navy)}
+.sub{color:var(--mute)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#EEF1F6;color:var(--navy);margin:2px 6px 2px 0;white-space:nowrap}
+.tag.ok{background:#e6f4ec;color:var(--ok)}.tag.warn{background:#fdf3dc;color:var(--warn)}.tag.no{background:#fde8e6;color:var(--no)}.tag.gold{background:var(--gold);color:var(--navy)}.tag.mute{background:#f1efe9;color:var(--mute)}
+.hero{background:var(--navy);color:#fff;border-radius:18px;padding:26px 28px}
+.hero h1,.hero h3{color:#fff}.hero .sub{color:#c9cfee}.hero .eyebrow{color:#F3B5B9}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th{text-align:left;font-size:12px;color:var(--mute);background:#F3F5F9;padding:10px 14px;font-weight:600}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+ul{margin:6px 0;padding-left:18px}li{margin:2px 0}
+.big{font-size:34px;font-weight:800;color:var(--navy);line-height:1.1}
+.bar{height:8px;border-radius:99px;background:#E9ECF2;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.note{font-size:12px;color:var(--mute);margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+a{color:var(--blue)}
+.quote{border-left:3px solid var(--gold);padding-left:12px;margin:8px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<!--
+  给 AI 的填充说明
+  1. 只替换下面 <script id="data"> 里的 JSON，其余内容一个字都不要改。
+  2. 保持字段名不变。没有信息的字段留空字符串或空数组，不要编造。
+  3. JSON 里如果出现 "</"，写成 "<\/"。
+  字段说明
+  - wish：用户的原话，一字不改。
+  - criteria.prefer：按用户确认的优先顺序排列。
+  - jobs：已按推荐顺序排好。fit 三项为 0–100 的整数，
+    技能、经历：JD 这两类要求里已满足的比例。
+    个人要求：用户自己的必须条件和优先项里，这个岗位满足的比例。
+  - meta.scanned：实际打开读过的 JD 数量。
+  - jobs[].surprise：职位名不在用户原本的搜索范围内，填 true。
+  - jobs[].action 只能是：建议投 / 待核实 / 跳过。"跳过"指留在清单里供参考；
+    不符合必须条件而被排除的放进 skipped。
+  - jobs[].url：填 JD 原始链接；没有就留空。
+  - skipped：被排除的岗位按原因合并计数。
+-->
+<script id="data" type="application/json">
+{
+  "meta": {
+    "owner": "林悦",
+    "date": "2026-12-15",
+    "sources": [
+      "LinkedIn Jobs",
+      "公司招聘官网"
+    ],
+    "scanned": 86,
+    "kept": 5,
+    "sample": true
+  },
+  "wish": "我想找一份钱多、事少、离家近的工作。",
+  "criteria": {
+    "must": [
+      "纽约，或可在纽约远程",
+      "全职，接受应届",
+      "年薪下限 ≥ $60,000"
+    ],
+    "prefer": [
+      "直接做营销分析，而不是销售支持",
+      "消费品或零售行业",
+      "Hybrid"
+    ]
+  },
+  "jobs": [
+    {
+      "company": "Kite Market",
+      "title": "Consumer Insights Associate",
+      "location": "New York",
+      "mode": "Hybrid",
+      "salary": "$65k–75k",
+      "url": "",
+      "fit": {
+        "skill": 80,
+        "experience": 100,
+        "personal": 100
+      },
+      "why": "访谈研究经历完全对口，行业也是你想去的零售。",
+      "gap": "定量研究经验较少。",
+      "surprise": false,
+      "action": "建议投"
+    },
+    {
+      "company": "Loop Market",
+      "title": "Retail Media Coordinator",
+      "location": "New York",
+      "mode": "Hybrid",
+      "salary": "$62k–70k",
+      "url": "",
+      "fit": {
+        "skill": 67,
+        "experience": 67,
+        "personal": 100
+      },
+      "why": "日常工作是核对广告追踪和出报告，你在 Sunroom 做过同类的事。",
+      "gap": "没操作过广告投放平台。",
+      "surprise": true,
+      "action": "建议投"
+    },
+    {
+      "company": "Orchard Lab",
+      "title": "CRM Coordinator",
+      "location": "Remote (NY)",
+      "mode": "Remote",
+      "salary": "$60k–68k",
+      "url": "",
+      "fit": {
+        "skill": 67,
+        "experience": 67,
+        "personal": 67
+      },
+      "why": "邮件分析经历对口。",
+      "gap": "JD 要求熟悉 Klaviyo。",
+      "surprise": false,
+      "action": "建议投"
+    },
+    {
+      "company": "Mosa Home",
+      "title": "Brand Marketing Assistant",
+      "location": "New York",
+      "mode": "On-site",
+      "salary": "未写",
+      "url": "",
+      "fit": {
+        "skill": 50,
+        "experience": 33,
+        "personal": 67
+      },
+      "why": "行业符合。",
+      "gap": "偏活动执行，分析工作少；薪资未公开。",
+      "surprise": false,
+      "action": "待核实"
+    }
+  ],
+  "skipped": [
+    {
+      "reason": "要求 3 年以上经验",
+      "count": 31
+    },
+    {
+      "reason": "薪资下限低于 $60k",
+      "count": 22
+    },
+    {
+      "reason": "地点不符",
+      "count": 18
+    },
+    {
+      "reason": "重复职位",
+      "count": 10
+    }
+  ]
+}
+</script>
+
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=a=>(a&&a.length)?'<ul>'+a.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul>':'';
+const tags=(a,c)=>(a||[]).map(x=>'<span class="tag '+(c||'')+'">'+e(x)+'</span>').join('');
+const link=u=>/^https?:\/\//.test(u||'')?' <a href="'+e(u)+'" target="_blank" rel="noopener">原文</a>':'';
+const pct=(h,t)=>t?Math.round(h/t*100):0;
+const m=D.meta,ac={'建议投':'ok','待核实':'warn','跳过':'no'};
+document.title='岗位清单 · '+m.date;
+const fb=(l,v)=>`<div style="font-size:12px;color:var(--mute);display:flex;justify-content:space-between"><span>${l}</span><b style="color:var(--navy)">${e(v)}</b></div><div class="bar" style="margin:2px 0 6px"><i style="width:${Math.max(0,Math.min(100,+v||0))}%"></i></div>`;
+app.innerHTML=`
+<div class="hero"><div class="eyebrow">岗位清单 Shortlist${m.sample?' · 示例数据':''}</div>
+<h1>“${e(D.wish)}”</h1><div class="sub">${e(m.owner)} · ${e(m.date)} · 来源：${(m.sources||[]).map(e).join('、')}</div></div>
+<div class="grid g3" style="margin-top:14px">
+<div class="card"><div class="sub">AI 读过的岗位</div><div class="big">${e(m.scanned)}</div></div>
+<div class="card"><div class="sub">留下来的</div><div class="big">${e(m.kept)}</div></div>
+<div class="card"><div class="sub">你可能没想过的职位名</div><div class="big">${D.jobs.filter(j=>j.surprise).length}</div></div></div>
+<h2>AI 把你的愿望问成了这些条件</h2>
+<div class="grid g2"><div class="card"><b>必须满足</b>${list(D.criteria.must)}</div><div class="card"><b>优先顺序</b><ol style="margin:6px 0;padding-left:20px">${(D.criteria.prefer||[]).map(x=>'<li>'+e(x)+'</li>').join('')}</ol></div></div>
+<h2>推荐顺序</h2>
+<div class="grid">${D.jobs.map((j,i)=>`<div class="card" style="display:grid;grid-template-columns:44px 1fr 220px;gap:16px;align-items:start">
+<div class="big" style="color:var(--blue)">${i+1}</div>
+<div><div>${j.surprise?'<span class="tag gold">你可能没想过</span>':''}<span class="tag ${ac[j.action]||''}">${e(j.action)}</span></div>
+<h3>${e(j.title)} · ${e(j.company)}${link(j.url)}</h3>
+<div class="sub">${e(j.location)} · ${e(j.mode)} · ${e(j.salary)}</div>
+<div style="margin-top:6px"><b>为什么留下：</b>${e(j.why)}</div><div class="sub"><b>差距：</b>${e(j.gap)}</div></div>
+<div>${fb('技能',j.fit.skill)}${fb('经历',j.fit.experience)}${fb('个人要求',j.fit.personal)}</div></div>`).join('')}</div>
+<h2>被排除的岗位</h2>
+<div class="card">${(D.skipped||[]).map(s=>`<span class="tag mute">${e(s.reason)} × ${e(s.count)}</span>`).join('')}</div>
+<div class="note">由 job-scout 生成。分数表示已满足要求的比例，不代表录取概率。投递前请自己打开原文核对。</div>`;
+</script>
+</body>
+</html>

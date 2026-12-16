@@ -1,0 +1,4 @@
+asset,reviewed_by,utm_source,utm_medium,utm_campaign,qa_note
+new_welcome,Yue,subscriber,email,welcome_a,valid
+returning_welcome,Yue,returning,email,welcome_b,valid
+returning_footer,Yue,returning,email,welcome_b,valid

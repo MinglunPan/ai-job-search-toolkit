@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人档案</title>
+<style>
+:root{--cream:#FFFFFF;--navy:#0D2145;--blue:#9E2B32;--gold:#F6DADC;--red:#9E2B32;--ink:#1c2033;--mute:#6b7085;--line:#E3E6EC;--ok:#1f8a4c;--warn:#a86a12;--no:#c53030}
+*{box-sizing:border-box}
+body{margin:0;background:#FAFBFC;color:var(--ink);font:15px/1.6 -apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:36px 24px 72px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--blue);font-weight:700;text-transform:uppercase}
+h1{font-size:32px;line-height:1.25;margin:6px 0 6px;color:var(--navy)}
+h2{font-size:18px;margin:36px 0 12px;color:var(--navy)}
+h3{font-size:16px;margin:0 0 4px;color:var(--navy)}
+.sub{color:var(--mute)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#EEF1F6;color:var(--navy);margin:2px 6px 2px 0;white-space:nowrap}
+.tag.ok{background:#e6f4ec;color:var(--ok)}.tag.warn{background:#fdf3dc;color:var(--warn)}.tag.no{background:#fde8e6;color:var(--no)}.tag.gold{background:var(--gold);color:var(--navy)}.tag.mute{background:#f1efe9;color:var(--mute)}
+.hero{background:var(--navy);color:#fff;border-radius:18px;padding:26px 28px}
+.hero h1,.hero h3{color:#fff}.hero .sub{color:#c9cfee}.hero .eyebrow{color:#F3B5B9}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th{text-align:left;font-size:12px;color:var(--mute);background:#F3F5F9;padding:10px 14px;font-weight:600}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+ul{margin:6px 0;padding-left:18px}li{margin:2px 0}
+.big{font-size:34px;font-weight:800;color:var(--navy);line-height:1.1}
+.bar{height:8px;border-radius:99px;background:#E9ECF2;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.note{font-size:12px;color:var(--mute);margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+a{color:var(--blue)}
+.quote{border-left:3px solid var(--gold);padding-left:12px;margin:8px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<!--
+  给 AI 的填充说明
+  1. 只替换下面 <script id="data"> 里的 JSON，其余内容一个字都不要改。
+  2. 保持字段名不变。没有信息的字段留空字符串或空数组，不要编造。
+  3. JSON 里如果出现 "</"，写成 "<\/"。
+  字段说明（下面的示例数据只用来看格式，内容全部换成用户自己的）
+  - meta.sample：示例或虚构的教学案例填 true；用户本人的真实数据填 false。
+  - meta.headline：学位、专业、毕业年份。meta.updated：生成当天的日期。
+  - summary：正好 3 条，每条一个标题加一句话，写用户最有竞争力的地方。
+  - skills[].level 只能是：
+      证据充分（原件里有本人亲手做的产出）/
+      有相关经历（接触过或做过一部分）/
+      待补（目标岗位常要求，但原件里找不到）。
+  - skills[].evidence：填对应经历的 org 名称，要和 experiences 里的写法一致；
+    证据是课程笔记、证书这类不算经历的材料时，直接填文件名。
+  - experiences[].type：实习 / 全职 / 课程项目 / 比赛 / 社团 / 个人项目。
+    org：实习写公司名；课程和个人项目写"课程或场合 · 项目主题"。period 写成 2025.06 – 2025.08。
+  - experiences[].files：原始文件相对于用户材料文件夹的路径，方便回查。
+  - experiences[].missing_on_resume：简历完全没提，或者提了但丢掉了具体动作和数字，填 true。
+    简历已经写清楚做了什么、规模多大的，填 false。
+  - experiences[].confirm：这段经历里需要用户本人确认的问题（比如谁做的、数字对不对）。
+  - directions：正好 3 个。surprise：用户从没说出过这个职位名，填 true。gap：离这个方向还差什么。
+  - open_questions：不属于某一段经历的疑问（比如材料之间互相矛盾）。
+  - skipped_files：打不开的文件，以及读了但没采用的文件（比如不是用户本人的工作），写明原因。
+-->
+<script id="data" type="application/json">
+{
+  "meta": {
+    "name": "林悦 Yue Lin",
+    "headline": "BBA in Marketing · 2027 届",
+    "school": "North River College",
+    "location": "New York, NY",
+    "updated": "2026-12-15",
+    "sample": true
+  },
+  "summary": [
+    {
+      "title": "会用数据讲清楚一件事",
+      "text": "两段实习都从原始表格出发，自己算指标、自己出图。"
+    },
+    {
+      "title": "做过真实用户研究",
+      "text": "独立完成 24 份访谈的编码，并写进客户建议。"
+    },
+    {
+      "title": "对数据质量敏感",
+      "text": "三个项目里都主动做了核对和去重。"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Excel / 数据分析",
+      "level": "证据充分",
+      "evidence": [
+        "Sunroom",
+        "Fieldnote"
+      ]
+    },
+    {
+      "name": "Consumer Research",
+      "level": "证据充分",
+      "evidence": [
+        "Fieldnote"
+      ]
+    },
+    {
+      "name": "Campaign Tracking (UTM)",
+      "level": "有相关经历",
+      "evidence": [
+        "Sunroom"
+      ]
+    },
+    {
+      "name": "SQL",
+      "level": "待补",
+      "evidence": []
+    }
+  ],
+  "experiences": [
+    {
+      "title": "Email Marketing Intern",
+      "org": "Sunroom",
+      "period": "2025.06 – 2025.08",
+      "type": "实习",
+      "problem": "团队想知道两类订阅者对欢迎邮件的反应有什么不同。",
+      "did": [
+        "在 Excel 里比较 12 批邮件的点击率",
+        "逐条核对欢迎邮件里的 UTM 参数"
+      ],
+      "result": [
+        "覆盖 12,000 封送达邮件",
+        "发现两组受众不同，提出复测建议"
+      ],
+      "tools": [
+        "Excel",
+        "UTM"
+      ],
+      "files": [
+        "01-sunroom/email.csv",
+        "01-sunroom/handoff.md"
+      ],
+      "missing_on_resume": true,
+      "confirm": [
+        "文案是你写的还是同事写的？"
+      ]
+    },
+    {
+      "title": "Consumer Research Intern",
+      "org": "Fieldnote",
+      "period": "2026.06 – 2026.08",
+      "type": "实习",
+      "problem": "客户想知道用户流失的主要原因。",
+      "did": [
+        "给 24 份访谈做编码",
+        "起草客户建议"
+      ],
+      "result": [
+        "价格是最常被提到的原因（11/24）"
+      ],
+      "tools": [
+        "访谈编码"
+      ],
+      "files": [
+        "02-fieldnote/tags.csv",
+        "02-fieldnote/memo.md"
+      ],
+      "missing_on_resume": false,
+      "confirm": []
+    }
+  ],
+  "directions": [
+    {
+      "role": "Lifecycle / CRM Marketing",
+      "why": "邮件分析的经历直接对口。",
+      "gap": "还没用过 CRM 系统。",
+      "surprise": false
+    },
+    {
+      "role": "Retail Media / Ad Operations",
+      "why": "做过 UTM 核对，这类岗位每天都在做追踪核对。",
+      "gap": "没有独立操作过广告平台。",
+      "surprise": true
+    },
+    {
+      "role": "Consumer Insights",
+      "why": "有完整的访谈研究经历。",
+      "gap": "定量研究经验较少。",
+      "surprise": false
+    }
+  ],
+  "open_questions": [
+    "有没有课程项目用过 SQL？"
+  ],
+  "skipped_files": [
+    {
+      "file": "03-campus/archive.txt",
+      "reason": "是学长的工作，不是你本人做的"
+    }
+  ]
+}
+</script>
+
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=a=>(a&&a.length)?'<ul>'+a.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul>':'';
+const tags=(a,c)=>(a||[]).map(x=>'<span class="tag '+(c||'')+'">'+e(x)+'</span>').join('');
+const link=u=>/^https?:\/\//.test(u||'')?' <a href="'+e(u)+'" target="_blank" rel="noopener">原文</a>':'';
+const pct=(h,t)=>t?Math.round(h/t*100):0;
+const m=D.meta,lv={'证据充分':'ok','有相关经历':'warn','待补':'mute'};
+document.title=m.name+' · 个人档案';
+app.innerHTML=`
+<div class="hero"><div class="eyebrow">个人档案 Profile${m.sample?' · 示例数据':''}</div>
+<h1>${e(m.name)}</h1><div class="sub">${e(m.headline)} · ${e(m.school)} · ${e(m.location)}</div></div>
+<h2>AI 读完原件后，认为你最能打的三点</h2>
+<div class="grid g3">${D.summary.map(s=>`<div class="card"><h3>${e(s.title)}</h3><div class="sub">${e(s.text)}</div></div>`).join('')}</div>
+<h2>能力与证据</h2>
+<table><tr><th>能力</th><th>证据情况</th><th>来自哪段经历</th></tr>
+${D.skills.map(s=>`<tr><td><b>${e(s.name)}</b></td><td><span class="tag ${lv[s.level]||''}">${e(s.level)}</span></td><td>${tags(s.evidence,'mute')||'<span class="sub">—</span>'}</td></tr>`).join('')}</table>
+<h2>经历</h2>
+<div class="grid">${D.experiences.map(x=>`<div class="card">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3>${e(x.title)} · ${e(x.org)}</h3><div><span class="tag mute">${e(x.type)}</span><span class="tag mute">${e(x.period)}</span>${x.missing_on_resume?'<span class="tag gold">简历上没写清</span>':''}</div></div>
+<div class="sub">${e(x.problem)}</div>
+<div class="grid g2" style="margin-top:10px"><div><b>我做了什么</b>${list(x.did)}</div><div><b>结果与规模</b>${list(x.result)}</div></div>
+<div style="margin-top:8px">${tags(x.tools)}</div>
+<div class="sub" style="font-size:12px;margin-top:6px">原件：${(x.files||[]).map(e).join(' · ')}</div>
+${(x.confirm||[]).length?`<div class="quote"><b>需要你确认</b>${list(x.confirm)}</div>`:''}
+</div>`).join('')}</div>
+<h2>可以去看看的方向</h2>
+<div class="grid g3">${D.directions.map(d=>`<div class="card">${d.surprise?'<span class="tag gold">你可能没想过</span>':''}<h3>${e(d.role)}</h3><div>${e(d.why)}</div><div class="sub" style="margin-top:6px">差距：${e(d.gap)}</div></div>`).join('')}</div>
+${(D.open_questions||[]).length?`<h2>还没弄清楚的事</h2><div class="card">${list(D.open_questions)}</div>`:''}
+${(D.skipped_files||[]).length?`<h2>没有采用的文件</h2><div class="card">${D.skipped_files.map(x=>`<div><b>${e(x.file)}</b> <span class="sub">${e(x.reason)}</span></div>`).join('')}</div>`:''}
+<div class="note">由 experience-builder 生成 · 更新于 ${e(m.updated)} · 所有内容来自你提供的原件，未确认的事项不会写进简历。</div>`;
+</script>
+</body>
+</html>

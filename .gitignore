@@ -1,0 +1,5 @@
+.DS_Store
+# 自己的材料和生成结果不要提交
+/raw/
+/output/
+demo/*/output/

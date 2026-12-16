@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人档案</title>
+<style>
+:root{--cream:#FFFFFF;--navy:#0D2145;--blue:#9E2B32;--gold:#F6DADC;--red:#9E2B32;--ink:#1c2033;--mute:#6b7085;--line:#E3E6EC;--ok:#1f8a4c;--warn:#a86a12;--no:#c53030}
+*{box-sizing:border-box}
+body{margin:0;background:#FAFBFC;color:var(--ink);font:15px/1.6 -apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:36px 24px 72px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--blue);font-weight:700;text-transform:uppercase}
+h1{font-size:32px;line-height:1.25;margin:6px 0 6px;color:var(--navy)}
+h2{font-size:18px;margin:36px 0 12px;color:var(--navy)}
+h3{font-size:16px;margin:0 0 4px;color:var(--navy)}
+.sub{color:var(--mute)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#EEF1F6;color:var(--navy);margin:2px 6px 2px 0;white-space:nowrap}
+.tag.ok{background:#e6f4ec;color:var(--ok)}.tag.warn{background:#fdf3dc;color:var(--warn)}.tag.no{background:#fde8e6;color:var(--no)}.tag.gold{background:var(--gold);color:var(--navy)}.tag.mute{background:#f1efe9;color:var(--mute)}
+.hero{background:var(--navy);color:#fff;border-radius:18px;padding:26px 28px}
+.hero h1,.hero h3{color:#fff}.hero .sub{color:#c9cfee}.hero .eyebrow{color:#F3B5B9}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th{text-align:left;font-size:12px;color:var(--mute);background:#F3F5F9;padding:10px 14px;font-weight:600}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+ul{margin:6px 0;padding-left:18px}li{margin:2px 0}
+.big{font-size:34px;font-weight:800;color:var(--navy);line-height:1.1}
+.bar{height:8px;border-radius:99px;background:#E9ECF2;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.note{font-size:12px;color:var(--mute);margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+a{color:var(--blue)}
+.quote{border-left:3px solid var(--gold);padding-left:12px;margin:8px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<!--
+  给 AI 的填充说明
+  1. 只替换下面 <script id="data"> 里的 JSON，其余内容一个字都不要改。
+  2. 保持字段名不变。没有信息的字段留空字符串或空数组，不要编造。
+  3. JSON 里如果出现 "</"，写成 "<\/"。
+  字段说明（下面的示例数据只用来看格式，内容全部换成用户自己的）
+  - meta.sample：示例或虚构的教学案例填 true；用户本人的真实数据填 false。
+  - meta.headline：学位、专业、毕业年份。meta.updated：生成当天的日期。
+  - summary：正好 3 条，每条一个标题加一句话，写用户最有竞争力的地方。
+  - skills[].level 只能是：
+      证据充分（原件里有本人亲手做的产出）/
+      有相关经历（接触过或做过一部分）/
+      待补（目标岗位常要求，但原件里找不到）。
+  - skills[].evidence：填对应经历的 org 名称，要和 experiences 里的写法一致。
+  - experiences[].type：实习 / 全职 / 课程项目 / 社团 / 个人项目。period 写成 2025.06 – 2025.08。
+  - experiences[].files：原始文件相对于用户材料文件夹的路径，方便回查。
+  - experiences[].missing_on_resume：简历完全没提，或者提了但丢掉了具体动作和数字，填 true。
+    简历已经写清楚做了什么、规模多大的，填 false。
+  - experiences[].confirm：这段经历里需要用户本人确认的问题（比如谁做的、数字对不对）。
+  - directions：正好 3 个。surprise：用户从没说出过这个职位名，填 true。gap：离这个方向还差什么。
+  - open_questions：不属于某一段经历的疑问（比如材料之间互相矛盾）。
+  - skipped_files：打不开的文件，以及读了但没采用的文件（比如不是用户本人的工作），写明原因。
+-->
+<script id="data" type="application/json">
+{
+  "meta": {
+    "name": "林悦 Yue Lin",
+    "headline": "BBA in Marketing · 预计 2027 年 5 月毕业",
+    "school": "North River College",
+    "location": "New York, NY",
+    "updated": "2026-12-15",
+    "sample": true
+  },
+  "summary": [
+    {
+      "title": "从原始表格自己算指标，并且知道分母该用什么",
+      "text": "邮件实习用送达人数而不是发送数算点击率（A 144/6,000，B 180/6,000）；课程项目按“场次+学生”去重后再算到场率。"
+    },
+    {
+      "title": "独立完成过一整套访谈编码",
+      "text": "按统一编码表给 24 份去标识访谈纪要各标一个主要障碍，并据此写了一页给客户的建议。"
+    },
+    {
+      "title": "不夸大结论",
+      "text": "发现两组邮件受众不同、没有随机分组，没有直接下“B 更好”的结论，而是提出固定人群、随机分配的复测方案；访谈结论也注明不能当作市场占比或实际销售。"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Excel / 数据透视与指标计算",
+      "level": "证据充分",
+      "evidence": [
+        "Sunroom Goods 邮件营销实习",
+        "MKT 310 课程项目"
+      ]
+    },
+    {
+      "name": "数据核对与去重",
+      "level": "证据充分",
+      "evidence": [
+        "Sunroom Goods 邮件营销实习",
+        "MKT 310 课程项目"
+      ]
+    },
+    {
+      "name": "定性研究 / 访谈编码",
+      "level": "证据充分",
+      "evidence": [
+        "Fieldnote Studio 消费者洞察实习"
+      ]
+    },
+    {
+      "name": "Campaign Tracking (UTM 核对)",
+      "level": "有相关经历",
+      "evidence": [
+        "Sunroom Goods 邮件营销实习"
+      ]
+    },
+    {
+      "name": "试验设计思路（A/B 测试）",
+      "level": "有相关经历",
+      "evidence": [
+        "Sunroom Goods 邮件营销实习"
+      ]
+    },
+    {
+      "name": "图表与书面建议",
+      "level": "有相关经历",
+      "evidence": [
+        "Sunroom Goods 邮件营销实习",
+        "Fieldnote Studio 消费者洞察实习"
+      ]
+    },
+    {
+      "name": "SQL",
+      "level": "待补",
+      "evidence": []
+    },
+    {
+      "name": "CRM 系统（如 Salesforce）",
+      "level": "待补",
+      "evidence": []
+    },
+    {
+      "name": "广告投放平台（DSP）",
+      "level": "待补",
+      "evidence": []
+    }
+  ],
+  "experiences": [
+    {
+      "title": "Email Marketing Intern",
+      "org": "Sunroom Goods",
+      "period": "2025.06 – 2025.08",
+      "type": "实习",
+      "problem": "电商家居品牌改版暑期欢迎邮件，A、B 两个版本的点击率不同，团队想知道能不能据此直接换掉所有邮件标题。",
+      "did": [
+        "在 Excel 里按人群整理邮件平台导出的 12 个发送批次，用“唯一点击人数合计 ÷ 成功送达人数合计”比较两个版本",
+        "核对 3 个邮件素材落地页链接里的 utm_source、utm_medium、utm_campaign",
+        "把发送失败的人数单独列出，避免把退信算进分母",
+        "做了 A/B 对比图表，在下方标注各自的受众和送达基数",
+        "建议下一轮只选一种人群、固定投放时间和落地页、随机分配邮件版本，主要看唯一点击率，同时检查退订率"
+      ],
+      "result": [
+        "12 个批次：共发送 12,240 封，成功送达 12,000 封（A、B 各 6,000），未送达 240 封",
+        "版本 A（新订阅者）唯一点击率 2.40%（144/6,000）；版本 B（回访用户）3.00%（180/6,000）",
+        "两组来自不同人群且没有随机分组，这个差距不能归因于标题或文案",
+        "3 个素材的 UTM 核对结果均为 valid",
+        "复测建议已提出，经理尚未安排重测"
+      ],
+      "tools": [
+        "Excel",
+        "UTM"
+      ],
+      "files": [
+        "01-sunroom/2025-06-19_kickoff.md",
+        "01-sunroom/handoff.md",
+        "01-sunroom/email.csv",
+        "01-sunroom/utm-check.csv",
+        "01-sunroom/chart-notes.md",
+        "01-sunroom/draft.txt"
+      ],
+      "missing_on_resume": true,
+      "confirm": [
+        "draft.txt 里有一句未核实的旧标题“我把点击率提升了 25%”。按原件，文案由 Jo 和设计同事写、发送由经理负责，两组人群也不同，所以这句没有写进档案。这个理解对吗？"
+      ]
+    },
+    {
+      "title": "Consumer Insights Intern",
+      "org": "Fieldnote Studio",
+      "period": "2026.06 – 2026.08",
+      "type": "实习",
+      "problem": "食品零售顾问团队为客户做访谈研究（项目 FR-12），想弄清顾客到店后为什么选择不购买这款产品。",
+      "did": [
+        "旁听 24 场访谈中的 8 场，只记录当场观察、不引导受访者",
+        "独立给 24 份去标识纪要各标注一个主要障碍（价格 / 渠道 / 包装 / 口味）",
+        "撰写一页给客户的建议：先用小规格试用装测试对价格有顾虑的顾客是否愿意尝试，并记录同一家店两周内的试用领取和复购意愿"
+      ],
+      "result": [
+        "24 份纪要的主要障碍：价格 11、买不到（渠道）7、包装信息 4、口味 2",
+        "这是自愿报名样本里的提及次数，不代表市场占比",
+        "建议尚无上线数据，不能写成实际销售结果"
+      ],
+      "tools": [
+        "访谈编码"
+      ],
+      "files": [
+        "02-fieldnote/research.md",
+        "02-fieldnote/guide.md",
+        "02-fieldnote/codebook.md",
+        "02-fieldnote/tags.csv",
+        "02-fieldnote/excerpts.md",
+        "02-fieldnote/memo.md"
+      ],
+      "missing_on_resume": true,
+      "confirm": [
+        "编码表（codebook.md）是你制定的，还是研究员给你的？原件里没有写作者。"
+      ]
+    },
+    {
+      "title": "Marketing Analytics 课程项目（MKT 310）",
+      "org": "North River College",
+      "period": "2026 春季",
+      "type": "课程项目",
+      "problem": "小组拿到三场校园活动的自助报名表导出，有人重复扫码，同一个人也可能参加多场，需要说清每场的报名和到场人数以及分母怎么定。",
+      "did": [
+        "用 Excel 数据透视表按场次汇总报名和到场人数",
+        "以“场次 + 学生编号”为唯一键合并重复报名，重复时只要任一行已签到就算到场，跨场不合并",
+        "抽查一条重复记录（E1 / S01），防止被文件最后一行覆盖掉有效签到",
+        "解释为什么全场学生人数和活动报名人次不同"
+      ],
+      "result": [
+        "原始 64 行，其中 4 行是重复报名，合并后 60 个报名人次，对应 20 名学生",
+        "到场：E1 12/20（60%）、E2 15/20（75%）、E3 18/20（90%），合计 45/60"
+      ],
+      "tools": [
+        "Excel 数据透视表"
+      ],
+      "files": [
+        "03-campus/brief.md",
+        "03-campus/course.md",
+        "03-campus/events.csv",
+        "03-campus/pivot-spec.txt"
+      ],
+      "missing_on_resume": true,
+      "confirm": [
+        "brief.md 写的 MKT 310 和 course.md 写的 Marketing Analytics 2026 春季课程项目，是同一门课的同一个作业吗？"
+      ]
+    }
+  ],
+  "directions": [
+    {
+      "role": "CRM / Lifecycle Marketing（零售、消费品）",
+      "why": "你自己提过想从 CRM 起步。Sunroom 的欢迎邮件分析（按人群比较、送达口径的点击率、UTM 核对）就是这类岗位的日常。",
+      "gap": "没有独立操作过 Salesforce 这类 CRM 系统，也没有负责过发送排期和文案。",
+      "surprise": false
+    },
+    {
+      "role": "Consumer / Shopper Insights（消费品、零售研究）",
+      "why": "你说喜欢分析和研究，但没把它列为目标岗位。Fieldnote 的 24 份访谈编码加一页客户建议，是三段经历里证据最完整的一段。",
+      "gap": "没有招募和主持访谈的经历，也没有问卷等定量研究经验。",
+      "surprise": true
+    },
+    {
+      "role": "Marketing Operations / Campaign Analytics（含服务零售商的 B2B 平台）",
+      "why": "三段经历的共同点是核对数据、定分母、去重、查追踪参数，这正是营销运营和投放分析岗位每天做的事，也对得上你愿意探索的 B2B 平台。",
+      "gap": "没有独立的 SQL 和广告平台（DSP）操作经验，目前只用过 Excel。",
+      "surprise": true
+    }
+  ],
+  "open_questions": [
+    "你提到想做 Brand Marketing，但这个文件夹里没有品牌方向的材料（文案、定位、创意都不是你负责的）。有没有别的经历可以补进来？",
+    "profile.md 说旧简历只写了“Helped with campaigns and research”，但 resume-v0.txt 实际有三行，本次按 resume-v0.txt 对比。哪一份是你现在在用的？",
+    "Sunroom 的复测后来做了吗？原件只写到“经理尚未安排重测”。",
+    "访谈节选里 I01 和 I09 的原话一字不差，是抄录时重复了，还是两位受访者说法相同？",
+    "给客户的一页建议（memo.md）最后发给客户了吗？有没有人审过？"
+  ],
+  "skipped_files": [
+    {
+      "file": "03-campus/archive.txt",
+      "reason": "入学前旁听学长分享的记录，文件自己写明不是你的项目"
+    }
+  ]
+}
+</script>
+
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=a=>(a&&a.length)?'<ul>'+a.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul>':'';
+const tags=(a,c)=>(a||[]).map(x=>'<span class="tag '+(c||'')+'">'+e(x)+'</span>').join('');
+const link=u=>/^https?:\/\//.test(u||'')?' <a href="'+e(u)+'" target="_blank" rel="noopener">原文</a>':'';
+const pct=(h,t)=>t?Math.round(h/t*100):0;
+const m=D.meta,lv={'证据充分':'ok','有相关经历':'warn','待补':'mute'};
+document.title=m.name+' · 个人档案';
+app.innerHTML=`
+<div class="hero"><div class="eyebrow">个人档案 Profile${m.sample?' · 示例数据':''}</div>
+<h1>${e(m.name)}</h1><div class="sub">${e(m.headline)} · ${e(m.school)} · ${e(m.location)}</div></div>
+<h2>AI 读完原件后，认为你最能打的三点</h2>
+<div class="grid g3">${D.summary.map(s=>`<div class="card"><h3>${e(s.title)}</h3><div class="sub">${e(s.text)}</div></div>`).join('')}</div>
+<h2>能力与证据</h2>
+<table><tr><th>能力</th><th>证据情况</th><th>来自哪段经历</th></tr>
+${D.skills.map(s=>`<tr><td><b>${e(s.name)}</b></td><td><span class="tag ${lv[s.level]||''}">${e(s.level)}</span></td><td>${tags(s.evidence,'mute')||'<span class="sub">—</span>'}</td></tr>`).join('')}</table>
+<h2>经历</h2>
+<div class="grid">${D.experiences.map(x=>`<div class="card">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3>${e(x.title)} · ${e(x.org)}</h3><div><span class="tag mute">${e(x.type)}</span><span class="tag mute">${e(x.period)}</span>${x.missing_on_resume?'<span class="tag gold">简历上没写清</span>':''}</div></div>
+<div class="sub">${e(x.problem)}</div>
+<div class="grid g2" style="margin-top:10px"><div><b>我做了什么</b>${list(x.did)}</div><div><b>结果与规模</b>${list(x.result)}</div></div>
+<div style="margin-top:8px">${tags(x.tools)}</div>
+<div class="sub" style="font-size:12px;margin-top:6px">原件：${(x.files||[]).map(e).join(' · ')}</div>
+${(x.confirm||[]).length?`<div class="quote"><b>需要你确认</b>${list(x.confirm)}</div>`:''}
+</div>`).join('')}</div>
+<h2>可以去看看的方向</h2>
+<div class="grid g3">${D.directions.map(d=>`<div class="card">${d.surprise?'<span class="tag gold">你可能没想过</span>':''}<h3>${e(d.role)}</h3><div>${e(d.why)}</div><div class="sub" style="margin-top:6px">差距：${e(d.gap)}</div></div>`).join('')}</div>
+${(D.open_questions||[]).length?`<h2>还没弄清楚的事</h2><div class="card">${list(D.open_questions)}</div>`:''}
+${(D.skipped_files||[]).length?`<h2>没有采用的文件</h2><div class="card">${D.skipped_files.map(x=>`<div><b>${e(x.file)}</b> <span class="sub">${e(x.reason)}</span></div>`).join('')}</div>`:''}
+<div class="note">由 experience-builder 生成 · 更新于 ${e(m.updated)} · 所有内容来自你提供的原件，未确认的事项不会写进简历。</div>`;
+</script>
+</body>
+</html>

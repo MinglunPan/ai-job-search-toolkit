@@ -1,0 +1,5 @@
+message_id,job,received,body
+r1,M02,2027-01-07,Application received. Receipt L-17.
+r1,M02,2027-01-07,Application received. Receipt L-17.
+i1,M02,2027-01-08,"Round 1 interview Jan 14, 2027, 2:00 to 2:30 PM New York time. Discuss selection bias."
+i2,M02,2027-01-09,"Reschedule round 1 to Jan 15, 2027, 11:00 to 11:30 AM New York time. Replaces Jan 14."

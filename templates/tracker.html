@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>求职看板</title>
+<style>
+:root{--cream:#FFFFFF;--navy:#0D2145;--blue:#9E2B32;--gold:#F6DADC;--red:#9E2B32;--ink:#1c2033;--mute:#6b7085;--line:#E3E6EC;--ok:#1f8a4c;--warn:#a86a12;--no:#c53030}
+*{box-sizing:border-box}
+body{margin:0;background:#FAFBFC;color:var(--ink);font:15px/1.6 -apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:36px 24px 72px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--blue);font-weight:700;text-transform:uppercase}
+h1{font-size:32px;line-height:1.25;margin:6px 0 6px;color:var(--navy)}
+h2{font-size:18px;margin:36px 0 12px;color:var(--navy)}
+h3{font-size:16px;margin:0 0 4px;color:var(--navy)}
+.sub{color:var(--mute)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#EEF1F6;color:var(--navy);margin:2px 6px 2px 0;white-space:nowrap}
+.tag.ok{background:#e6f4ec;color:var(--ok)}.tag.warn{background:#fdf3dc;color:var(--warn)}.tag.no{background:#fde8e6;color:var(--no)}.tag.gold{background:var(--gold);color:var(--navy)}.tag.mute{background:#f1efe9;color:var(--mute)}
+.hero{background:var(--navy);color:#fff;border-radius:18px;padding:26px 28px}
+.hero h1,.hero h3{color:#fff}.hero .sub{color:#c9cfee}.hero .eyebrow{color:#F3B5B9}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th{text-align:left;font-size:12px;color:var(--mute);background:#F3F5F9;padding:10px 14px;font-weight:600}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+ul{margin:6px 0;padding-left:18px}li{margin:2px 0}
+.big{font-size:34px;font-weight:800;color:var(--navy);line-height:1.1}
+.bar{height:8px;border-radius:99px;background:#E9ECF2;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.note{font-size:12px;color:var(--mute);margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+a{color:var(--blue)}
+.quote{border-left:3px solid var(--gold);padding-left:12px;margin:8px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<!--
+  给 AI 的填充说明
+  1. 只替换下面 <script id="data"> 里的 JSON，其余内容一个字都不要改。
+  2. 保持字段名不变。没有信息的字段留空字符串或空数组，不要编造。
+  3. JSON 里如果出现 "</"，写成 "<\/"。
+  字段说明
+  - brief：今日简报，最多 3 条，每条一句话。
+  - funnel：按阶段顺序排列，count 为累计数。
+  - upcoming：未来 7 天的面试与电话，按时间排序。prep 可填对应 interview 页面的文件名。
+  - applications[].status 只能是：准备中 / 已投递 / 有人回复 / HR 电话 / 面试中 / Offer / 已拒 / 无回复。
+  - applications[].resume：当时用的简历版本名。
+  - patterns：从记录里看到的规律，每条写清数字。没有足够数据就留空数组。
+  - 每次更新先读旧的 JSON，在原记录上改，不要丢掉历史行。
+-->
+<script id="data" type="application/json">
+{
+  "meta": {
+    "owner": "林悦",
+    "date": "2027-01-11",
+    "sample": true
+  },
+  "brief": [
+    {
+      "label": "今天先投",
+      "text": "Kite Market · Consumer Insights Associate。清单第一，简历用访谈研究那版。"
+    },
+    {
+      "label": "要回的邮件",
+      "text": "Lark Retail 把面试改到 1 月 15 日 11:00，需要你确认。"
+    },
+    {
+      "label": "今天 25 分钟",
+      "text": "准备明天 Orchard Lab 的 CRM 面试：练习解释点击率的分母。"
+    }
+  ],
+  "funnel": [
+    {
+      "stage": "已投递",
+      "count": 43
+    },
+    {
+      "stage": "有人回复",
+      "count": 12
+    },
+    {
+      "stage": "HR 电话",
+      "count": 9
+    },
+    {
+      "stage": "面试",
+      "count": 3
+    },
+    {
+      "stage": "Offer",
+      "count": 0
+    }
+  ],
+  "upcoming": [
+    {
+      "date": "01-12",
+      "time": "10:00",
+      "title": "Orchard Lab · CRM Coordinator",
+      "kind": "一面",
+      "prep": "interview.html"
+    },
+    {
+      "date": "01-13",
+      "time": "15:00",
+      "title": "Loop Market · Retail Media Coordinator",
+      "kind": "HR 电话",
+      "prep": ""
+    },
+    {
+      "date": "01-15",
+      "time": "11:00",
+      "title": "Lark Retail · Consumer Insights",
+      "kind": "一面（已改期）",
+      "prep": ""
+    }
+  ],
+  "applications": [
+    {
+      "company": "Orchard Lab",
+      "title": "CRM Coordinator",
+      "applied": "2026-12-20",
+      "resume": "v2-crm",
+      "channel": "官网",
+      "status": "面试中",
+      "next": "1/12 一面",
+      "due": "2027-01-12"
+    },
+    {
+      "company": "Loop Market",
+      "title": "Retail Media Coordinator",
+      "applied": "2026-12-22",
+      "resume": "v2-media",
+      "channel": "校友内推",
+      "status": "HR 电话",
+      "next": "1/13 电话",
+      "due": "2027-01-13"
+    },
+    {
+      "company": "Lark Retail",
+      "title": "Consumer Insights Associate",
+      "applied": "2026-12-18",
+      "resume": "v2-insights",
+      "channel": "LinkedIn",
+      "status": "面试中",
+      "next": "确认改期邮件",
+      "due": "2027-01-11"
+    },
+    {
+      "company": "Mosa Home",
+      "title": "Brand Marketing Assistant",
+      "applied": "2026-12-10",
+      "resume": "v1",
+      "channel": "官网",
+      "status": "无回复",
+      "next": "超过 4 周，可发一封跟进",
+      "due": ""
+    },
+    {
+      "company": "Finch Goods",
+      "title": "Marketing Analyst",
+      "applied": "2026-12-05",
+      "resume": "v1",
+      "channel": "LinkedIn",
+      "status": "已拒",
+      "next": "",
+      "due": ""
+    }
+  ],
+  "patterns": [
+    "通过校友联系的 6 份里有 3 份接到电话；直接投递的 37 份里有 6 份。",
+    "最近两次面试都卡在“怎么证明效果”这类问题上。"
+  ]
+}
+</script>
+
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=a=>(a&&a.length)?'<ul>'+a.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul>':'';
+const tags=(a,c)=>(a||[]).map(x=>'<span class="tag '+(c||'')+'">'+e(x)+'</span>').join('');
+const link=u=>/^https?:\/\//.test(u||'')?' <a href="'+e(u)+'" target="_blank" rel="noopener">原文</a>':'';
+const pct=(h,t)=>t?Math.round(h/t*100):0;
+const m=D.meta,sc={'面试中':'ok','HR 电话':'ok','Offer':'gold','有人回复':'','已投递':'mute','无回复':'warn','已拒':'no'};
+document.title='求职看板 · '+m.date;
+const maxN=Math.max(1,...D.funnel.map(f=>+f.count||0));
+app.innerHTML=`
+<div class="hero"><div class="eyebrow">今日简报 · ${e(m.date)}${m.sample?' · 示例数据':''}</div>
+<h1>早安，${e(m.owner)}</h1>
+<div class="grid g3" style="margin-top:14px">${(D.brief||[]).map(b=>`<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:14px 16px"><span class="tag gold">${e(b.label)}</span><div style="margin-top:6px">${e(b.text)}</div></div>`).join('')}</div></div>
+<h2>求职漏斗</h2>
+<div class="card">${D.funnel.map(f=>`<div style="display:grid;grid-template-columns:90px 1fr 48px;gap:12px;align-items:center;margin:6px 0"><div>${e(f.stage)}</div><div class="bar" style="height:14px;margin:0"><i style="width:${(+f.count||0)/maxN*100}%"></i></div><b style="text-align:right">${e(f.count)}</b></div>`).join('')}</div>
+<h2>未来 7 天</h2>
+<div class="grid g3">${(D.upcoming||[]).map(u=>`<div class="card"><div class="big" style="font-size:22px">${e(u.date)} <span style="color:var(--blue)">${e(u.time)}</span></div><div><b>${e(u.title)}</b></div><span class="tag">${e(u.kind)}</span>${u.prep?` <a href="${e(u.prep)}">准备页</a>`:''}</div>`).join('')||'<div class="card sub">暂无安排</div>'}</div>
+<h2>全部申请</h2>
+<table><tr><th>公司 / 职位</th><th>投递日</th><th>简历版本</th><th>渠道</th><th>状态</th><th>下一步</th></tr>
+${D.applications.map(a=>`<tr><td><b>${e(a.company)}</b><div class="sub">${e(a.title)}</div></td><td>${e(a.applied)}</td><td>${e(a.resume)}</td><td>${e(a.channel)}</td><td><span class="tag ${sc[a.status]??''}">${e(a.status)}</span></td><td>${e(a.next)}${a.due?`<div class="sub" style="font-size:12px">截止 ${e(a.due)}</div>`:''}</td></tr>`).join('')}</table>
+${(D.patterns||[]).length?`<h2>AI 从记录里看到的</h2><div class="card">${list(D.patterns)}</div>`:''}
+<div class="note">由 job-copilot 生成。投递、回信、改日程都需要你本人确认后再做。</div>`;
+</script>
+</body>
+</html>
